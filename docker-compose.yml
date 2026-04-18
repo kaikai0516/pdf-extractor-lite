@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  pdf-extractor:
+    build: .
+    image: pdf-extractor-lite:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - MAX_FILE_SIZE_MB=20
+      - DEBUG=false
+      - TEMP_DIR=/tmp/pdf_extractor
+      - WEB_CONCURRENCY=4
+      - TIMEOUT=60
+    volumes:
+      - temp_data:/tmp/pdf_extractor
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+
+volumes:
+  temp_data:
